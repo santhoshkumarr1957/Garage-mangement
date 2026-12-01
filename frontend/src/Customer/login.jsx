@@ -16,7 +16,7 @@ function App() {
         [e.target.name]:e.target.value
     })
   }
-  const registereddata=location.state
+
   const formsubmit = async(e) => {
     e.preventDefault();
     try{

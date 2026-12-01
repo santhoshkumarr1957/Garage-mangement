@@ -34,7 +34,7 @@ function Register() {
             <input type='text' required placeholder='Enter your email' id='email' {...register("email")} className="w-full border border-grey-100 rounded-sm focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 px-3 py-2 mb-4"/>
             <p className="text-red-500 text-xs mt-1">{errors.email?.message}</p>
             <label htmlFor="password" className="block ">Password:</label>
-            <input type='text' required placeholder='Enter your password' id='password' {...register("password")} className="w-full border border-grey-100 rounded-sm focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 px-3 py-2 mb-4"/>
+            <input type='password' required placeholder='Enter your password' id='password' {...register("password")} className="w-full border border-grey-100 rounded-sm focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 px-3 py-2 mb-4"/>
             <p className="text-red-500 text-xs mt-1">{errors.password?.message}</p>
             <label htmlFor="age" className="block ">Age:</label>
             <input type='text' required placeholder='Enter your age' id='age' {...register("age")} className="w-full border border-grey-100 rounded-sm focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 px-3 py-2 mb-4"/>
