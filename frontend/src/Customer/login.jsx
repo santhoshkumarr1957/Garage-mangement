@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import API from '../components/api'
 
 
 function App() {
@@ -16,20 +17,23 @@ function App() {
     })
   }
   const registereddata=location.state
-  const e = (event) => {
-    if(registereddata.email === formdata.email && registereddata.password === formdata.password){
-        event.preventDefault()
-        console.log("login page")
-        console.log(registereddata)
-        console.log(formdata)
-        alert("Successful login")
-        navigate('/dashboard',{state:formdata})
-    }else{
-        event.preventDefault()
-        console.log(registereddata)
-        console.log("Enter valid credentials")
+  const formsubmit = async(e) => {
+    e.preventDefault();
+    try{
+      const response=await API.post("api/users/loginuser",formdata)
+      if(response.data.success===true)
+      {
+        alert("Login Successful")
+        navigate("/dashboard",{
+          state:response.data.userdata
+        })
+      }
     }
-  }
+    catch(error)
+    {
+      console.log(error.response?.data || error.message);
+    }
+  };
   const r =()=>{
     navigate('/register')
   }
@@ -37,7 +41,7 @@ function App() {
         <div className="min-h-screen flex justify-center items-center bg-gray-100 ">
             <div className="max-w-md bg-white p-8 border border-gray-100 rounded-xl w-full">
                 <h2 className="text-2xl font-bold text-center mb-5">Garage Management Login</h2>
-                <form onSubmit={e}>
+                <form onSubmit={formsubmit}>
                     <div>
                         <label htmlFor='email'>Email:</label>
                         <input type='email' required placeholder='Enter your email' id='email' name='email' onChange={handlechange} className="w-full border border-grey-100 rounded-sm focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 px-3 py-2 mb-4"/>
