@@ -31,6 +31,7 @@ function App() {
           <Route path='jobavailable' element={<Jobavlb/>}/>
           <Route path='jobdetails' element={<Jobdetails/>}/>
           <Route path='mechanics' element={<Mechanics/>}/>
+          <Route path='dashboard' element={<Admindashboard/>}/>
         </Route>
       </Routes>
     </BrowserRouter>  

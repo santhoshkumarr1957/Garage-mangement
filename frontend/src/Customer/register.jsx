@@ -11,7 +11,7 @@ function Register() {
     })
     const getdata = async (data) =>{
         try{
-            const response = await API.post("/api/users/register",data)
+            const response = await API.post("/api/auth/register",data)
             if(response.data.success === true){
                 alert("register successful")
                 navigate("/",data)

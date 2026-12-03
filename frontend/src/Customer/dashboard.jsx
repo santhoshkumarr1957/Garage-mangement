@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/api";
 function Dashboard() {
+    const navigate = useNavigate()
     const location =useLocation()
     const[logindata,setLogindata]=useState("")
     function displaydata(){
@@ -16,6 +17,7 @@ function Dashboard() {
     const checkendpoint =async () =>{
         const response = await API.get("/api/get")
         console.log(response.data)
+        navigate('/myvehicles')
     }
     return ( 
         <button onClick={checkendpoint}>Test Backend</button>
