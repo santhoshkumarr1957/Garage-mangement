@@ -25,9 +25,30 @@ function Customer() {
         }
         getdata()
     }, [])
+
+        const handledelete = async (userID) => {
+    try {
+      const response = await API.delete(`/api/user/delete/${userID}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        alert("User deleted");
+        getdata();
+      } else {
+        console.log(response.data);
+      }
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  }
+
     return ( 
         <>
-        <h1>Customers</h1>
+        {cd.length>0?(
+            <>
+            <h1>Customers</h1>
         <table>
             <thead>
                 <tr>
@@ -50,6 +71,7 @@ function Customer() {
                 ))}
             </tbody>
         </table>
+        </>):(<div>done</div>)}
         </>
      );
 }
