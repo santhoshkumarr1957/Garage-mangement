@@ -13,7 +13,7 @@ const userRoutes=require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 
 const allowedorigins = [
-  "http://localhost:5173"
+  "http://localhost:5173","https://garage-mangement.vercel.app/"
 ]
 
 
